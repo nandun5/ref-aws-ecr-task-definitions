@@ -1,0 +1,84 @@
+{
+    "compatibilities": [
+        "EC2"
+    ],
+    "containerDefinitions": [
+        {
+            "cpu": 0,
+            "environment": [],
+            "environmentFiles": [],
+            "essential": true,
+            "image": "573166152957.dkr.ecr.us-east-1.amazonaws.com/nandun-aws-poc/hello-worker:latest",
+            "memory": 3072,
+            "mountPoints": [
+                {
+                    "containerPath": "C:\\Temp",
+                    "readOnly": false,
+                    "sourceVolume": "temp-volume"
+                },
+                {
+                    "containerPath": "C:\\Apps\\HelloWorld\\IN",
+                    "readOnly": false,
+                    "sourceVolume": "in-volume"
+                }
+            ],
+            "name": "hello-worker",
+            "portMappings": [],
+            "readonlyRootFilesystem": false,
+            "systemControls": [],
+            "ulimits": [],
+            "volumesFrom": []
+        }
+    ],
+    "enableFaultInjection": false,
+    "executionRoleArn": "arn:aws:iam::573166152957:role/ecsTaskExecutionRole",
+    "family": "nandun-aws-hello-worker",
+    "networkMode": "awsvpc",
+    "placementConstraints": [],
+    "registeredAt": "2025-08-07T20:50:35.699Z",
+    "registeredBy": "arn:aws:sts::573166152957:assumed-role/AWSReservedSSO_SuperAdmin_bef553e38800f513/nwijesinghe@Virtusa.com",
+    "requiresAttributes": [
+        {
+            "name": "com.amazonaws.ecs.capability.ecr-auth"
+        },
+        {
+            "name": "ecs.capability.execution-role-ecr-pull"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
+        },
+        {
+            "name": "ecs.capability.task-eni"
+        }
+    ],
+    "requiresCompatibilities": [
+        "EC2"
+    ],
+    "revision": 21,
+    "runtimePlatform": {
+        "cpuArchitecture": "X86_64",
+        "operatingSystemFamily": "WINDOWS_SERVER_2022_FULL"
+    },
+    "status": "ACTIVE",
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:573166152957:task-definition/nandun-aws-hello-worker:21",
+    "volumes": [
+        {
+            "host": {
+                "sourcePath": "G:\\"
+            },
+            "name": "temp-volume"
+        },
+        {
+            "host": {
+                "sourcePath": "H:\\"
+            },
+            "name": "in-volume"
+        }
+    ],
+    "tags": [
+        {
+            "key": "awsApplication",
+            "value": "arn:aws:resource-groups:us-east-1:573166152957:group/nandun-k8s-tests/0a1gkucddk1nmnls4iq5k3rdvo"
+        }
+    ]
+}
